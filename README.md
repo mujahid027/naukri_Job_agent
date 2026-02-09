@@ -71,11 +71,8 @@ The script runs in **non-headless** mode. If Naukri prompts for an OTP or Captch
 
 ## ⚠️ Disclaimer
 
-<<<<<<< HEAD
 This tool is for educational purposes only. Automating job applications may violate the Terms of Service of Naukri.com. Use it responsibly and at your own risk. The authors are not responsible for any account bans or consequences resulting from the use of this software.
 
 ## 📄 License
 
 MIT
-=======
->>>>>>> 0014a558570b0f08bb3ebca4bb58ca6877ec1fac
