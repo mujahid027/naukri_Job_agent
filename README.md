@@ -1,49 +1,55 @@
 # Naukri Job Application Agent 🚀
 
-An automated job application agent that uses **Playwright** for browser automation and **Google Gemini AI** to intelligently analyze job descriptions and apply to matching roles on Naukri.com.
+An automated job application agent that uses **Playwright** for browser automation and **Google Gemini AI** to intelligently search for and apply to jobs on Naukri.com.
 
 ## ✨ Features
 
-- **Automated Login**: Handles Naukri login (with manual bypass for OTP/Captcha).
-- **Intelligent Job Analysis**: Uses Gemini AI (Flash) to read job descriptions and decide if they fit your profile.
-- **Auto-Filtering**: Automatically skips jobs that require external applications ("Apply on Company Site").
-- **Smart Applying**: Automatically clicks the "Apply" button for internal Naukri jobs.
-- **Headless/Non-Headless Support**: Runs in non-headless mode so you can monitor the progress and handle manual checks.
+- **Automated Login**: Handles login flow, including waiting for manual OTP/Captcha entry.
+- **Intelligent Filtering**: Automatically skips jobs that redirect to external company sites ("Apply on company site").
+- **AI Job Analysis**: Uses Google Gemini to analyze job descriptions and determine if they match your experience and keywords.
+- **Smart Application**: Automatically clicks the "Apply" button for internal Naukri jobs.
+- **Safe Mode**: Designed to be run in non-headless mode so you can monitor the application process.
 
 ## 🛠️ Tech Stack
 
-- **Python**
-- **Playwright** (Browser Automation)
-- **Google Generative AI (Gemini)** (Job Analysis)
-- **Python-dotenv** (Configuration Management)
+- **Python**: Core logic.
+- **Playwright**: Browser automation.
+- **Google Generative AI (Gemini)**: Intelligent job matching and screening.
+- **python-dotenv**: Configuration management.
 
 ## 🚀 Getting Started
 
-### 1. Prerequisites
+### Prerequisites
+
 - Python 3.8+
-- A Google AI Studio API Key (for Gemini)
+- A Google AI Studio API Key (Gemini)
+- A Naukri.com account
 
-### 2. Installation
+### Installation
 
-Clone the repository:
-```bash
-git clone https://github.com/mujahid027/naukri_Job_agent.git
-cd naukri_Job_agent
-```
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/mujahid027/naukri_Job_agent.git
+   cd naukri_Job_agent
+   ```
 
-Install dependencies:
-```bash
-pip install -r requirements.txt
-npx playwright install chromium
-```
+2. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### 3. Configuration
+3. **Install Playwright browsers**:
+   ```bash
+   npx playwright install chromium
+   ```
 
-1. Create a `.env` file from the provided example:
+### Configuration
+
+1. Copy the `.env.example` file to `.env`:
    ```bash
    cp .env.example .env
    ```
-2. Fill in your credentials in `.env`:
+2. Fill in your credentials and preferences in the `.env` file:
    ```env
    NAUKRI_EMAIL=your_email@example.com
    NAUKRI_PASSWORD=your_password
@@ -53,19 +59,20 @@ npx playwright install chromium
    EXPERIENCE=2
    ```
 
-### 4. Running the Agent
+## 📖 Usage
 
-Start the automation:
+Run the agent with:
 ```bash
 python naukri_agent.py
 ```
 
-## ⚠️ Important Notes
+### Note on Safety
+The script runs in **non-headless** mode. If Naukri prompts for an OTP or Captcha, you can solve it manually in the browser window, and the script will continue once it detects the dashboard.
 
-- **Manual Intervention**: Naukri may trigger OTP or Captcha during login. The script will wait for you to solve it manually in the browser window and then automatically detect when you've reached the dashboard.
-- **Terms of Service**: Use this tool responsibly. Automating job applications may violate the platform's terms of service.
-- **Selectors**: Web selectors change frequently. If the script fails to find a button, you may need to update the CSS selectors in `naukri_agent.py`.
+## ⚠️ Disclaimer
 
-## 📜 License
+This tool is for educational purposes only. Automating job applications may violate the Terms of Service of Naukri.com. Use it responsibly and at your own risk. The authors are not responsible for any account bans or consequences resulting from the use of this software.
 
-MIT License. See `LICENSE` for details (optional).
+## 📄 License
+
+MIT
