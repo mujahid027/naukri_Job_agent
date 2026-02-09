@@ -66,6 +66,3 @@ python naukri_agent.py
 - **Terms of Service**: Use this tool responsibly. Automating job applications may violate the platform's terms of service.
 - **Selectors**: Web selectors change frequently. If the script fails to find a button, you may need to update the CSS selectors in `naukri_agent.py`.
 
-## 📜 License
-
-MIT License. See `LICENSE` for details (optional).
